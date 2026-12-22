@@ -39,6 +39,7 @@
 
       <section class="boards" aria-label="Chess and tiling boards">
         <figure>
+        <a class="board" href="projects/bytechess.html" aria-label="Read about ByteChess, my chess engine">
         <svg viewBox="0 0 800 800" role="img" aria-label="Chess position with White to play. White can capture the pawn on g5 with the knight on f3.">
           <path fill="#f3e8cf" d="M0 0h800v800H0z"/>
           <path fill="#6f8354" d="M100 0h100v100h-100zM300 0h100v100h-100zM500 0h100v100h-100zM700 0h100v100h-100zM0 100h100v100h-100zM200 100h100v100h-100zM400 100h100v100h-100zM600 100h100v100h-100zM100 200h100v100h-100zM300 200h100v100h-100zM500 200h100v100h-100zM700 200h100v100h-100zM0 300h100v100h-100zM200 300h100v100h-100zM400 300h100v100h-100zM600 300h100v100h-100zM100 400h100v100h-100zM300 400h100v100h-100zM500 400h100v100h-100zM700 400h100v100h-100zM0 500h100v100h-100zM200 500h100v100h-100zM400 500h100v100h-100zM600 500h100v100h-100zM100 600h100v100h-100zM300 600h100v100h-100zM500 600h100v100h-100zM700 600h100v100h-100zM0 700h100v100h-100zM200 700h100v100h-100zM400 700h100v100h-100zM600 700h100v100h-100z"/>
@@ -76,13 +77,15 @@
           <text class="glyph white" x="750" y="779">♜&#xFE0E;</text>
           <text class="glyph white knight" x="550" y="579">♞&#xFE0E;</text>
         </svg>
+        </a>
           <figcaption>
             <h2>Chess</h2>
-            <p>White to play. 9. Nxg5 takes a pawn and uncovers the queen's attack on the h5 knight. After 9... Nxg3 10. hxg3 hxg5, White has lost a knight for a pawn, but gains an incredible initiative. I wrote a chess engine called <a href="projects/bytechess.html">ByteChess</a>.</p>
+            <p>White loses a knight for the pawn, but gains an incredible initiative.</p>
           </figcaption>
-          <button type="button" data-done="Take it back">Play 9. Nxg5</button>
         </figure>
         <figure>
+        <!-- when the post is out, change this div to <a href="blog/polyominoes.html"> -->
+        <div class="board">
         <svg viewBox="0 0 800 800" role="img" aria-label="The 12 pentominoes tiling an 8 by 8 board around a 2 by 2 gap in the center.">
           <path fill="#d8c65a" stroke="#d8c65a" d="M500 400h100v100h-100zM300 500h100v100h-100zM400 500h100v100h-100zM500 500h100v100h-100zM400 600h100v100h-100z"/>
           <path fill="#d9543f" stroke="#d9543f" d="M0 0h100v100h-100zM100 0h100v100h-100zM200 0h100v100h-100zM300 0h100v100h-100zM400 0h100v100h-100z"/>
@@ -99,11 +102,11 @@
           <path class="plug" fill="#f3eee2" d="M300 300h200v200H300z"/>
           <path fill="none" stroke="#101114" stroke-width="8" stroke-linecap="square" d="M0 100h100M100 100h100M200 100h100M300 100h100M500 0v100M400 100h100M600 0v100M600 100h100M200 100v100M100 200h100M300 100v100M300 200h100M500 100v100M500 200h100M700 100v100M100 200v100M100 300h100M400 200v100M300 300h100M400 300h100M600 200v100M700 200v100M0 400h100M200 300v100M100 400h100M300 300v100M200 400h100M500 300v100M600 300v100M500 400h100M700 300v100M600 400h100M700 400h100M0 500h100M300 400v100M300 500h100M500 400v100M400 500h100M600 400v100M700 500h100M100 500v100M100 600h100M300 500v100M200 600h100M300 600h100M600 500v100M500 600h100M700 500v100M100 700h100M300 600v100M200 700h100M400 600v100M500 600v100M400 700h100M500 700h100M700 600v100M600 700h100M100 700v100M500 700v100"/>
         </svg>
+        </div>
           <figcaption>
             <h2>Polyominoes</h2>
             <p>All 12 pentominoes fit on an 8 × 8 board with a 2 × 2 gap in the middle. I am writing a <a href="#blog">post about tiling rectangles</a>.</p>
           </figcaption>
-          <button type="button" data-done="Empty the gap">Fill the gap</button>
         </figure>
       </section>
 
@@ -134,8 +137,8 @@
           </article>
           <article class="entry">
             <h3><a href="projects/leantex.html">LeanTeX</a></h3>
-            <p class="meta">C++ and Lean, started December 2025</p>
-            <p>A tool that turns Lean 4 proofs into structured English and LaTeX. I am building it with my brother <a href="https://loganmesh.com">Logan</a>.</p>
+            <p class="meta">C++ and Lean, 2025 to 2026</p>
+            <p>A tool that turns Lean 4 proofs into structured English and LaTeX. I built it with my brother <a href="https://loganmesh.com">Logan</a>.</p>
           </article>
         </div>
       </section>
@@ -181,13 +184,15 @@
       </section>
     </main>
     <script>
-      document.querySelectorAll('.boards button').forEach(function (button) {
-        var start = button.textContent;
-        button.addEventListener('click', function () {
-          var played = button.parentElement.classList.toggle('played');
-          button.textContent = played ? button.dataset.done : start;
-        });
-      });
+      // Touch screens have no hover, so play each board once it scrolls into view.
+      if (matchMedia('(hover: none)').matches) {
+        var watcher = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            entry.target.classList.toggle('played', entry.isIntersecting);
+          });
+        }, { threshold: 0.9 });
+        document.querySelectorAll('.board').forEach(function (board) { watcher.observe(board); });
+      }
     </script>
 
     <footer>
